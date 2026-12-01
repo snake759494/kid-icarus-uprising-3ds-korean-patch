@@ -10,6 +10,6 @@ cp font_kr.bcfnt _rb/romfs/jp/font_kr.bcfnt
 $T -cvtf romfs _rb/romfs.bin --romfs-dir _rb/romfs >/dev/null
 FF=$(python scripts/findfont.py _rb/romfs.bin font_kr.bcfnt); read OFF SIZE <<< "$FF"
 python scripts/codepatch.py $OFF $SIZE
-$T -cvtf cxi new.cxi --not-encrypt --header ncchheader.bin --exh exh.bin --plain plain.bin --exefs out_exefs.bin --romfs _rb/romfs.bin >/dev/null
+$T -cvtf cxi new.cxi --not-encrypt --header ncchheader.bin --exh exh_kr.bin --plain plain.bin --exefs out_exefs.bin --romfs _rb/romfs.bin >/dev/null
 rm -rf _rb
 ls -la new.cxi

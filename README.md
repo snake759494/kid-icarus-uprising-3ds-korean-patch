@@ -6,13 +6,13 @@
 - **그림 글자:** 타이틀 로고, 메인·혼자서·다같이·컬렉션·옵션 메뉴 버튼, 챕터 선택 배너, 챕터 제목, 보스 이름 배너, 튜토리얼 그림, 결과·순위 표시 등 텍스처 약 260장
 - **글꼴:** 이 게임은 본문을 본체 공용 글꼴로 그리므로, 실행 파일을 조금 고쳐 공용 글꼴 대신 romfs의 한글 글꼴(`jp/font_kr.bcfnt`)을 읽게 했습니다. 스태프롤 전용 글꼴도 한글로 다시 만들었습니다.
 
-8,124개 고유 문장(원문 약 17만 자)을 모두 직접 번역했습니다. 현재 배포판은 **v1.0 (2026-11-27)**입니다.
+8,124개 고유 문장(원문 약 17만 자)을 모두 직접 번역했습니다. 현재 배포판은 **v1.1 (2026-12-01)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/kid-icarus-uprising-3ds-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
 ![타이틀](docs/images/01_title.png)
 
-릴리즈에 첨부한 파일은 한글패치 **KidIcarusUprising_3DS_KO_v1.0.xdelta** 하나입니다.
+릴리즈에 첨부한 파일은 한글패치 **KidIcarusUprising_3DS_KO_v1.1.xdelta** 하나입니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 CIA와 패치를 적용한 CIA
@@ -38,10 +38,10 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 | 원본 크기 | 1,593,678,848 바이트 |
 | 원본 SHA-1 | `0acc94bdd3411ff1f34ead9a70a8c0be3e1ee0cf` |
 | xdelta 파일 크기 | 1,410,526,578 바이트 |
-| xdelta SHA-256 | `cd21995b42c15f4a09670827e17b5c9b145fff99683ad4fa77c89ae999179142` |
+| xdelta SHA-256 | `9b85aea724ac32db869ad6555f8e3fbce4225eb273f4de2eeca6c2e5a126c465` |
 | 적용 결과 크기 | 1,595,452,416 바이트 |
-| 적용 결과 MD5 | `cc5053eb00ad1b01c2d59a47f6cd369c` |
-| 적용 결과 SHA-1 | `0d54cadc30cbcbb9bf6bb5f134dddb7582498ab3` |
+| 적용 결과 MD5 | `4505a0e2de1682c2e67c71f5e18c0a3c` |
+| 적용 결과 SHA-1 | `53aa34c61b2d6ea8049096362e4d41acfa3754fb` |
 
 원본 게임 파일은 사용자가 직접 준비해야 합니다. 결과 CIA는 본 콘텐츠·전자설명서를 복호화(NoCrypto)한 상태라 원본과 내용이 거의 전부 달라지므로 xdelta가 큽니다.
 
@@ -57,7 +57,7 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\Shin Hikari Shinwa - Palutena no Kag
 
 ### 2. xdelta UI로 적용
 
-1. 릴리즈에서 `KidIcarusUprising_3DS_KO_v1.0.xdelta`를 받습니다.
+1. 릴리즈에서 `KidIcarusUprising_3DS_KO_v1.1.xdelta`를 받습니다.
 2. xdelta3 패치를 지원하는 도구에서 **Apply Patch** 기능을 엽니다.
 3. **Patch**에는 xdelta 파일을, **Source File**에는 해시가 일치하는 원본 `.cia`를 선택합니다.
 4. **Output File**에는 새 파일 이름을 지정합니다(예: `Shin Hikari Shinwa - Palutena no Kagami (Korean).cia`).
@@ -67,7 +67,7 @@ xdelta는 호환성을 위해 압축 없이(`-0`) 만들었습니다. xdelta 자
 ### 명령줄로 적용
 
 ```powershell
-.\xdelta3.exe -d -s '.\Shin Hikari Shinwa - Palutena no Kagami (Japan) (Rev 1).cia' '.\KidIcarusUprising_3DS_KO_v1.0.xdelta' '.\Shin Hikari Shinwa - Palutena no Kagami (Korean).cia'
+.\xdelta3.exe -d -s '.\Shin Hikari Shinwa - Palutena no Kagami (Japan) (Rev 1).cia' '.\KidIcarusUprising_3DS_KO_v1.1.xdelta' '.\Shin Hikari Shinwa - Palutena no Kagami (Korean).cia'
 ```
 
 ### 3. 설치·실행
@@ -98,3 +98,8 @@ xdelta는 호환성을 위해 압축 없이(`-0`) 만들었습니다. xdelta 자
 | `text/fix_*.json` | 줄 폭·줄바꿈 수정 번역 |
 | `tools/py/` | 추출·빌드·글꼴·텍스처·코드 패치·검증 스크립트 |
 | `docs/` | 기술 설명, 재빌드 방법, 글꼴 정보, 스크린샷 |
+
+## 실기에서 시작하자마자 꺼질 때
+
+- v1.0에서는 Luma3DS의 게임 패치(LayeredFS)와 충돌해 loader 예외 화면이 뜰 수 있었습니다. **v1.1로 다시 설치하세요.**
+- SD 카드에 `/luma/titles/0004000000030000/` 폴더(다른 패치나 모드의 파일)가 남아 있으면 이 패치의 파일을 덮어쓸 수 있습니다. 폴더 이름을 바꾸거나 지우세요.

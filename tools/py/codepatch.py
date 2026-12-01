@@ -38,6 +38,10 @@ enc,_=ks.asm(asm,STUB); s=bytes(enc)
 assert all(x==0 for x in code[STUB-B:STUB-B+len(s)]) and len(s)<0xf00
 code[STUB-B:STUB-B+len(s)]=s
 enc,_=ks.asm(f'b 0x{STUB:x}',HOOK); code[HOOK-B:HOOK-B+4]=bytes(enc)
+# Luma LayeredFS가 .text 끝 패딩에 페이로드를 쓰므로 스텁을 .text 크기 안으로 포함
+exh=bytearray(open('exh.bin','rb').read()); ts=struct.unpack_from('<I',exh,0x18)[0]
+nts=max(ts,(STUB+len(s)-B+0xf)&~0xf); assert nts<=struct.unpack_from('<I',exh,0x14)[0]*0x1000-0x400
+struct.pack_into('<I',exh,0x18,nts); open('exh_kr.bin','wb').write(exh); print('text size',hex(ts),'->',hex(nts))
 os.makedirs('_exefs',exist_ok=True)
 for n in os.listdir('exefs'): shutil.copy('exefs/'+n,'_exefs/'+n)
 open('_exefs/code.bin','wb').write(code)
